@@ -220,3 +220,18 @@ test('every multi-language text of the manifest has en, fr, de and es', () => {
 test('the integration only uses the cloud transport', () => {
   assert.deepEqual(manifest.transports, ['cloud']);
 });
+
+test('declaring catalog countries requires Gladys >= 5.3.0', () => {
+  // Portugal, Spain, Poland, France and Belgium: the catalog of an instance
+  // located elsewhere hides the integration from its browse views (the search
+  // still finds it). Older cores reject the field as unknown, hence the minimum
+  // version.
+  assert.deepEqual(manifest.countries, ['PT', 'ES', 'PL', 'FR', 'BE']);
+  for (const code of manifest.countries) {
+    assert.match(code, /^[A-Z]{2}$/);
+  }
+  assert.ok(
+    isAtLeast(minGladysVersion(), [5, 3, 0]),
+    `countries requires gladys_version >= 5.3.0, got "${manifest.gladys_version}"`,
+  );
+});
