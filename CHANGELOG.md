@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-04
+
 ### Added
 
 - First version of the Powerdot integration: one device per followed charging station (free connectors, connectors in service), polled in the cloud.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - Checked `@gladysassistant/integration-sdk`: 0.16.1 is already the latest version.
 
-[Unreleased]: https://github.com/gboulvin/gladys-powerdot/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-powerdot/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-powerdot/releases/tag/v1.1.0
