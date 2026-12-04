@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Powerdot integration, created from the Gladys JavaScript template.
+- First version of the Powerdot integration: one device per followed charging station (free connectors, connectors in service), polled in the cloud.
+- Scene triggers `station_available` and `station_full`, scene action `refresh_stations`, dashboard widget `stations_status`, and a `test_connection` configuration action.
+- English, French, German and Spanish texts in the manifest and the documentation, and a drawn cover image.
+
+### Removed
+
+- The template demo devices, the Open-Meteo example driver and their manifest entries, tests and documentation.
+
+### Changed
+
+- Checked `@gladysassistant/integration-sdk`: 0.16.1 is already the latest version.
 
 [Unreleased]: https://github.com/gboulvin/gladys-powerdot/commits/main

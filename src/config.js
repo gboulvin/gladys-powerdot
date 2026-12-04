@@ -1,45 +1,47 @@
 // -----------------------------------------------------------------------------
-// Integration configuration.
-//
-// The configuration is filled in by the user in Gladys, from the `config_schema`
-// declared in `gladys-assistant-integration.json`. The SDK fetches it for you
-// (`gladys.getConfig()`) and notifies you of every change through
-// `gladys.onConfigUpdated()`.
-//
-// This module only provides defaults and normalizes the received object, so the
-// rest of the code never has to deal with `undefined`.
+// Integration configuration, filled in by the user from the manifest
+// `config_schema`. Defaults MUST mirror the manifest `default` values.
 // -----------------------------------------------------------------------------
 
-// Defaults: they MUST stay consistent with the `default` values declared in the
-// `config_schema` of the manifest.
 export const DEFAULT_CONFIG = {
-  latitude: 48.8566, // Paris
-  longitude: 2.3522,
-  unit: 'celsius', // 'celsius' | 'fahrenheit'
-  // Seconds between two reads of the polled sensors. Gladys polls at most once
-  // a minute: slower intervals are applied by skipping polls (see
-  // createPoller in src/devices/index.js).
+  // Base URL of the Powerdot status API (no trailing slash). Empty until the
+  // user fills it in: the public Powerdot API could not be verified when this
+  // integration was written, see docs/en.md.
+  api_url: '',
+  // Comma-separated ids of the stations to follow.
+  station_ids: '',
+  // Seconds between two reads of a station (Gladys polls once a minute, slower
+  // intervals skip polls: see createPoller in src/stations.js).
   poll_frequency: 300,
-  // Reserved key (NOT in config_schema): because the manifest declares both
-  // 'local' and 'cloud' in its `transports` field, Gladys shows a standard
-  // "Prefer the local connection" toggle and sends the user's choice here.
-  // Read-only for the integration; defaults to true.
-  GLADYS_PREFER_LOCAL: true,
 };
 
 /**
- * Merge the user config with the defaults.
+ * Split the `station_ids` text into unique, trimmed ids.
+ * @param {unknown} value
+ * @returns {string[]}
+ */
+export function parseStationIds(value) {
+  const ids = String(value ?? '')
+    .split(/[,;\n]/)
+    .map((id) => id.trim())
+    .filter(Boolean);
+  return [...new Set(ids)];
+}
+
+/**
+ * Merge the user config with the defaults and force the types (a form can
+ * deliver numbers as strings).
  * @param {Record<string, unknown>} raw config returned by the SDK
  */
 export function normalizeConfig(raw = {}) {
+  const frequency = Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency);
   return {
     ...DEFAULT_CONFIG,
     ...raw,
-    // Force the types: config may arrive as strings from a form.
-    latitude: Number(raw.latitude ?? DEFAULT_CONFIG.latitude),
-    longitude: Number(raw.longitude ?? DEFAULT_CONFIG.longitude),
-    poll_frequency: Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
-    // The preference is a boolean; anything but an explicit false means true.
-    GLADYS_PREFER_LOCAL: raw.GLADYS_PREFER_LOCAL !== false,
+    api_url: String(raw.api_url ?? DEFAULT_CONFIG.api_url)
+      .trim()
+      .replace(/\/+$/, ''),
+    station_ids: String(raw.station_ids ?? DEFAULT_CONFIG.station_ids),
+    poll_frequency: Number.isFinite(frequency) ? frequency : DEFAULT_CONFIG.poll_frequency,
   };
 }

@@ -3,79 +3,91 @@
   "type": "device",
   "name": "Powerdot",
   "description": {
-    "en": "Disponibilité des bornes rapides Powerdot",
-    "fr": "Intégration Powerdot pour Gladys Assistant.",
-    "de": "Powerdot-Integration für Gladys Assistant.",
-    "es": "Integración de Powerdot para Gladys Assistant."
+    "en": "Availability of Powerdot fast charging stations",
+    "fr": "Disponibilité des bornes de recharge rapide Powerdot",
+    "de": "Verfügbarkeit der Powerdot-Schnellladestationen",
+    "es": "Disponibilidad de las estaciones de carga rápida Powerdot"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-powerdot:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-powerdot/main/cover.png",
   "categories": ["vehicles"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Follow Powerdot charging stations: give the address of the Powerdot status service and the ids of your stations.",
+        "fr": "Suivez des bornes Powerdot : indiquez l'adresse du service d'état Powerdot et les identifiants de vos bornes.",
+        "de": "Powerdot-Stationen verfolgen: Adresse des Powerdot-Statusdienstes und Stations-IDs angeben.",
+        "es": "Siga estaciones Powerdot: indique la dirección del servicio de estado de Powerdot y los identificadores."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
+      "key": "api_url",
+      "type": "string",
+      "label": { "en": "API URL", "fr": "URL de l'API", "de": "API-URL", "es": "URL de la API" },
       "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+        "en": "Base URL of the Powerdot status service, without a trailing slash.",
+        "fr": "URL de base du service d'état Powerdot, sans barre oblique finale.",
+        "de": "Basis-URL des Powerdot-Statusdienstes, ohne abschließenden Schrägstrich.",
+        "es": "URL base del servicio de estado de Powerdot, sin barra final."
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "placeholder": {
+        "en": "e.g. https://api.example.com/v1",
+        "fr": "ex. https://api.example.com/v1",
+        "de": "z. B. https://api.example.com/v1",
+        "es": "p. ej. https://api.example.com/v1"
+      },
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "default": ""
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "station_ids",
+      "type": "string",
+      "label": {
+        "en": "Station ids",
+        "fr": "Identifiants des bornes",
+        "de": "Stations-IDs",
+        "es": "Identificadores de estaciones"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "description": {
+        "en": "Ids of the stations to follow, separated by commas.",
+        "fr": "Identifiants des bornes à suivre, séparés par des virgules.",
+        "de": "IDs der zu verfolgenden Stationen, durch Kommas getrennt.",
+        "es": "Identificadores de las estaciones a seguir, separados por comas."
+      },
+      "placeholder": {
+        "en": "e.g. 1234, 5678",
+        "fr": "ex. 1234, 5678",
+        "de": "z. B. 1234, 5678",
+        "es": "p. ej. 1234, 5678"
+      },
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": ""
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often stations are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des bornes, en secondes (une minute minimum).",
+        "de": "Wie oft die Stationen gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de las estaciones, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,94 +97,184 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "station_available",
+      "label": {
+        "en": "Station has a free connector",
+        "fr": "Une borne a un connecteur libre",
+        "de": "Station hat einen freien Anschluss",
+        "es": "Una estación tiene un conector libre"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A station that was full now has at least one free connector.",
+        "fr": "Une borne qui était complète a maintenant au moins un connecteur libre.",
+        "de": "Eine volle Station hat nun mindestens einen freien Anschluss.",
+        "es": "Una estación que estaba llena tiene ahora al menos un conector libre."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": { "en": "Station", "fr": "Borne", "de": "Station", "es": "Estación" }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "station",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Station name",
+            "fr": "Nom de la borne",
+            "de": "Stationsname",
+            "es": "Nombre de la estación"
+          }
+        },
+        {
+          "key": "available",
+          "type": "number",
+          "label": {
+            "en": "Free connectors",
+            "fr": "Connecteurs libres",
+            "de": "Freie Anschlüsse",
+            "es": "Conectores libres"
+          }
+        },
+        {
+          "key": "total",
+          "type": "number",
+          "label": {
+            "en": "Connectors in service",
+            "fr": "Connecteurs en service",
+            "de": "Anschlüsse in Betrieb",
+            "es": "Conectores en servicio"
+          }
+        }
+      ]
+    },
+    {
+      "key": "station_full",
+      "label": {
+        "en": "Station is full",
+        "fr": "Une borne est complète",
+        "de": "Station ist belegt",
+        "es": "Una estación está completa"
+      },
+      "description": {
+        "en": "A station that had a free connector has none left.",
+        "fr": "Une borne qui avait un connecteur libre n'en a plus aucun.",
+        "de": "Eine Station mit freiem Anschluss hat keinen mehr.",
+        "es": "Una estación que tenía un conector libre ya no tiene ninguno."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "Station", "fr": "Borne", "de": "Station", "es": "Estación" }
+        }
+      ],
+      "variables": [
+        {
+          "key": "station",
+          "type": "string",
+          "label": {
+            "en": "Station name",
+            "fr": "Nom de la borne",
+            "de": "Stationsname",
+            "es": "Nombre de la estación"
+          }
+        },
+        {
+          "key": "total",
+          "type": "number",
+          "label": {
+            "en": "Connectors in service",
+            "fr": "Connecteurs en service",
+            "de": "Anschlüsse in Betrieb",
+            "es": "Conectores en servicio"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_stations",
+      "label": {
+        "en": "Refresh the stations",
+        "fr": "Rafraîchir les bornes",
+        "de": "Stationen aktualisieren",
+        "es": "Actualizar las estaciones"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the availability of every followed station now.",
+        "fr": "Lit tout de suite la disponibilité de chaque borne suivie.",
+        "de": "Liest sofort die Verfügbarkeit jeder verfolgten Station.",
+        "es": "Lee ahora la disponibilidad de cada estación seguida."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "stations_read",
+          "type": "number",
+          "label": {
+            "en": "Stations read",
+            "fr": "Bornes lues",
+            "de": "Gelesene Stationen",
+            "es": "Estaciones leídas"
+          }
+        },
+        {
+          "key": "available_connectors",
+          "type": "number",
+          "label": {
+            "en": "Free connectors",
+            "fr": "Connecteurs libres",
+            "de": "Freie Anschlüsse",
+            "es": "Conectores libres"
+          }
+        },
+        {
+          "key": "failed",
+          "type": "number",
+          "label": {
+            "en": "Stations that failed",
+            "fr": "Bornes en échec",
+            "de": "Fehlgeschlagene Stationen",
+            "es": "Estaciones con error"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "stations_status",
+      "label": {
+        "en": "Powerdot stations",
+        "fr": "Bornes Powerdot",
+        "de": "Powerdot-Stationen",
+        "es": "Estaciones Powerdot"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Free connectors of each followed station.",
+        "fr": "Connecteurs libres de chaque borne suivie.",
+        "de": "Freie Anschlüsse jeder verfolgten Station.",
+        "es": "Conectores libres de cada estación seguida."
+      },
+      "icon": "zap",
       "action_timeout_seconds": 15
     }
   ]
