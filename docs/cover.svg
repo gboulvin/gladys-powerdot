@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1f3a"/>
+      <stop offset="1" stop-color="#0e7c66"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <g transform="translate(400 190)">
+    <circle r="105" fill="#ffffff" fill-opacity="0.1"/>
+    <circle r="85" fill="#19d3a2"/>
+    <path d="M12 -58 L-36 8 H-4 L-14 58 L36 -12 H4 Z" fill="#0b1f3a"/>
+  </g>
+  <text x="400" y="395" font-family="sans-serif" font-size="84" font-weight="bold" text-anchor="middle" fill="#ffffff">Powerdot</text>
+  <text x="400" y="445" font-family="sans-serif" font-size="28" text-anchor="middle" fill="#bdf5e6">Fast charging stations availability</text>
+</svg>

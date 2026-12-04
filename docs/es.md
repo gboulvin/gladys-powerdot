@@ -1,20 +1,24 @@
 # Powerdot
 
-Integración de Powerdot para Gladys Assistant.
+Disponibilidad de las estaciones de carga rápida Powerdot. Integración en la nube: requiere conexión a internet.
 
 ## Instalación
 
 1. En Gladys, abra **Integraciones** y luego la tienda de integraciones externas.
 2. Busque **Powerdot** y haga clic en **Instalar**.
-3. Espere a que el contenedor arranque: la integración aparece en la lista.
+3. Espere a que el contenedor se inicie.
 
 ## Configuración
 
-Abra la pestaña **Configuración** de la integración y rellene los campos solicitados. Cada campo se explica directamente en la pantalla. Guarde: la integración se conecta y muestra su estado.
+Indique la **URL de la API** del servicio de estado de Powerdot y los **identificadores de estaciones** a seguir (separados por comas) y guarde. **Probar la conexión** los comprueba. Se crea un dispositivo por estación: añádalos desde la pestaña Descubrimiento. Cada uno muestra los conectores libres y los conectores en servicio.
 
-## Uso
+**Importante:** al escribir esta integración no se pudo verificar ninguna API pública de Powerdot. El controlador (`src/powerdot.js`) espera que `GET <URL de la API>/stations/<id>` responda JSON con una lista `connectors` cuyos elementos lleven un `status`. Adáptelo si el servicio real difiere.
 
-Los dispositivos encontrados por la integración aparecen en Gladys. Puede añadirlos a sus paneles y usarlos en sus escenas.
+## Escenas y paneles
+
+- **Disparadores**: _Una estación tiene un conector libre_ y _Una estación está completa_, con filtro opcional por estación; variables: nombre, conectores libres, conectores en servicio.
+- **Acción**: _Actualizar las estaciones_, devuelve las estaciones leídas, los conectores libres y los fallos.
+- **Widget**: _Estaciones Powerdot_, los conectores libres de cada estación seguida.
 
 ## Ayuda
 

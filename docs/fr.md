@@ -1,20 +1,24 @@
 # Powerdot
 
-Intégration Powerdot pour Gladys Assistant.
+Disponibilité des bornes de recharge rapide Powerdot. Intégration cloud : une connexion internet est nécessaire.
 
 ## Installation
 
-1. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
+1. Dans Gladys, ouvrez **Intégrations**, puis le magasin d'intégrations externes.
 2. Cherchez **Powerdot** et cliquez sur **Installer**.
-3. Attendez que le conteneur démarre : l'intégration apparaît dans la liste.
+3. Attendez le démarrage du conteneur.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+Renseignez l'**URL de l'API** du service d'état Powerdot et les **identifiants des bornes** à suivre (séparés par des virgules), puis enregistrez. **Tester la connexion** les vérifie. Un appareil par borne est créé : ajoutez-les depuis l'onglet Découverte. Chacun expose les connecteurs libres et les connecteurs en service.
 
-## Utilisation
+**Important :** aucune API publique Powerdot n'a pu être vérifiée à l'écriture de cette intégration. Le pilote (`src/powerdot.js`) attend que `GET <URL de l'API>/stations/<id>` réponde en JSON avec une liste `connectors` dont chaque élément porte un `status`. Adaptez-le si le vrai service diffère.
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+## Scènes et tableaux de bord
+
+- **Déclencheurs** : _Une borne a un connecteur libre_ et _Une borne est complète_, avec filtre facultatif par borne ; variables : nom de la borne, connecteurs libres, connecteurs en service.
+- **Action** : _Rafraîchir les bornes_, qui renvoie le nombre de bornes lues, les connecteurs libres et les échecs.
+- **Widget** : _Bornes Powerdot_, les connecteurs libres de chaque borne suivie.
 
 ## Aide
 
