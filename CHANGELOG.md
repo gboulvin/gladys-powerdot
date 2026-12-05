@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-05
+
 ### Changed
 
 - Declared for Portugal, Spain, Poland, France and Belgium only (`countries:
@@ -33,5 +35,6 @@ the notes of the version's GitHub Release.
 
 - Checked `@gladysassistant/integration-sdk`: 0.16.1 is already the latest version.
 
-[Unreleased]: https://github.com/gboulvin/gladys-powerdot/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/gboulvin/gladys-powerdot/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/gboulvin/gladys-powerdot/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/gboulvin/gladys-powerdot/releases/tag/v1.1.0
